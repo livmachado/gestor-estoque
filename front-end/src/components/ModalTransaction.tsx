@@ -1,3 +1,4 @@
+// FIX: Import comentado desnecessário
 //import { useState } from "react";
 import { useEffect, useState } from "react";
 import { GoX } from "react-icons/go";
@@ -27,12 +28,15 @@ export default function ModalTransaction({
   onTransactionCreated,
   defaultProductId,
 }: modalType) {
+  // TODO: faltaram os tipos de cada estado
   const [products, setProducts] = useState<Product[]>([]);
   const [productId, setProductId] = useState("");
   const [quantity, setQuantity] = useState("");
   const [type, setType] = useState("IN");
   const [note, setNote] = useState("");
 
+  // TODO: Adicionar loading state para o fetch de produtos
+  // TODO: Bota essa url http://localhost:3000/ em um .env
   const fetchProducts = async () => {
     try {
       const response = await fetch("http://localhost:3000/products");
@@ -56,6 +60,7 @@ export default function ModalTransaction({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+        // TODO: Bota essa url http://localhost:3000/ em um .env
       const res = await fetch("http://localhost:3000/transactions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -102,11 +107,13 @@ export default function ModalTransaction({
             <GoX size={24} />
           </button>
         </div>
+        {/* FIX: Label sem htmlFor associado ao select */}
         <label className="block font-medium mb-1 text-blue-600" htmlFor="">
           Produto
         </label>
         <select
           required
+          // FIX: aqui deveria ser value={productId} ???
           value={defaultProductId}
           onChange={(e) => setProductId(e.target.value)}
           className="w-full border border-blue-400 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-blue-100 text-gray-500"
@@ -120,8 +127,9 @@ export default function ModalTransaction({
         </select>
         <div className="flex gap-4">
           <div className="w-1/2">
+            {/* FIX: Label sem htmlFor associado ao input */}
             <label className="block font-medium mb-1 text-blue-600" htmlFor="">
-              Quatidade
+              Quantidade
             </label>
             <input
               type="number"
@@ -133,6 +141,7 @@ export default function ModalTransaction({
             />
           </div>
           <div className="w-1/2">
+            {/* FIX: Label sem htmlFor associado ao select */}
             <label className="block font-medium mb-1 text-blue-600" htmlFor="">
               Tipo de Transação
             </label>
@@ -152,6 +161,7 @@ export default function ModalTransaction({
             </select>
           </div>
         </div>
+        {/* FIX: Label sem htmlFor associado ao textarea */}
         <label className="block font-medium mb-1 text-blue-600" htmlFor="">
           Nota
         </label>

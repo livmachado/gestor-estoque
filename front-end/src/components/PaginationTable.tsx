@@ -9,15 +9,13 @@ export default function Pagination({
   currentPage,
   totalPages,
   onPageChange,
-  pageRange= 4,
+  pageRange = 4,
 }: Props) {
-
-
   const startPage= Math.max(1, currentPage - pageRange)
   const endPage= Math.min(totalPages, currentPage + pageRange)
 
   const pages= [];
-  for (let i=startPage; i <=endPage; i++){
+  for (let i=startPage; i <= endPage; i++){
     pages.push(i)
   }
   return (

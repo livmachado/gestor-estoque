@@ -21,6 +21,7 @@ type Product = {
 };
 
 export default function ProductsPage() {
+  // TODO: faltaram os tipos de alguns estados
   const [isModalProductOpen, setIsModalProductOpen] = useState<boolean>(false);
   const [search, setSearch] = useState<string>("");
   const [products, setProducts] = useState<Product[]>([]);
@@ -29,6 +30,7 @@ export default function ProductsPage() {
 
   const fetchProducts = async () => {
     try {
+      // TODO: Bota essa url http://localhost:3000/ em um .env
       const response = await fetch("http://localhost:3000/products");
       const data = await response.json();
       setProducts(data);
@@ -44,6 +46,7 @@ export default function ProductsPage() {
 
   //Fitro de produtos
   const filteredProducts = products.filter((product) => {
+    // TODO: essas duas constantes são iguais, podeeria ser uma função para normalizar o nome do produto
     const s = search
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")

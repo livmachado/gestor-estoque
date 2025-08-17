@@ -13,6 +13,8 @@ export default function ModalProduct({
   onClose,
   onProductCreated,
 }: modalType) {
+  // TODO: faltaram os tipos de cada estado
+  // TODO: Adicionar loading states
   const [name, setName] = useState("");
   const [quantity, setQuantity] = useState("");
   const [price, setPrice] = useState("");
@@ -40,6 +42,7 @@ const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
 
     try {
+      // TODO: Bota essa url http://localhost:3000/ em um .env
       const response = await fetch("http://localhost:3000/products", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -63,7 +66,7 @@ const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       setQuantity("");
       setPrice("");
       setDescription("");
-      setUnitType("uni")
+      setUnitType("uni");
 
       onProductCreated();
 
@@ -88,6 +91,7 @@ const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
             <GoX size={24} />
           </button>
         </div>
+        {/* FIX: Label sem htmlFor associado ao input */}
         <label className="block font-medium mb-1 text-blue-600" htmlFor="">
           Nome do produto
         </label>
@@ -102,8 +106,9 @@ const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         />
         <div className="flex gap-4">
           <div className="w-1/2">
+            {/* FIX: Label sem htmlFor associado ao input */}
             <label className="block font-medium mb-1 text-blue-600" htmlFor="">
-              Quatidade
+              Quantidade
             </label>
             <input
               type="number"
@@ -129,6 +134,7 @@ const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
             </select>
           </div>
           <div className="w-1/2">
+            {/* FIX: Label sem htmlFor associado ao input */}
             <label className="block font-medium mb-1 text-blue-600" htmlFor="">
               Preço
             </label>
@@ -142,6 +148,7 @@ const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
             />
           </div>
         </div>
+        {/* FIX: Label sem htmlFor associado ao textarea */}
         <label className="block font-medium mb-1 text-blue-600" htmlFor="">
           Descrição
         </label>

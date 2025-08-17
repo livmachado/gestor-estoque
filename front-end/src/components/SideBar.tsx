@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-//tipagem dos icones
 import type { IconType } from "react-icons";
 
-//Icons
 import { MdMenuOpen } from "react-icons/md";
 import { FiPackage } from "react-icons/fi";
 import { GrTransaction } from "react-icons/gr";
@@ -28,7 +26,7 @@ const menuItems: MenuItem[] = [
     path: "/transacoes",
   },
   {
-    label: "Relatôrio",
+    label: "Relatório",
     icon: TbReportAnalytics,
     path: "/relatorio",
   },
@@ -51,6 +49,7 @@ export function SideBar() {
       <ul className="flex flex-col mt-40">
         {menuItems.map((item, index) => {
           return (
+            // FIX: Link deveria ter key prop
             <Link className="flex" to={item.path}>
               <li
                 key={index}

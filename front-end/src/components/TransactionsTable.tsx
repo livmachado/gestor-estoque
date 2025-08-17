@@ -36,6 +36,8 @@ const columns = [
 
 export default function TransactionTable({ transactions }: Props) {
   const navigate = useNavigate();
+  
+  // TODO: Adicionar filtros por tipo de transação (IN ou OUT)
   const handleRowClick = (id: number) => {
     navigate(`/produtos/${id}`);
   };
@@ -78,6 +80,7 @@ export default function TransactionTable({ transactions }: Props) {
                 {transaction.product.name}
               </td>
               <td className="p-3 text-sm text-gray-400">
+                {/* TODO: Abstrai essa formatação em uma pasta utils "date.ts" da vida e usa aqui para não ficar repetindo código (mesma coisa do productsTable)*/ }
                 {new Date(transaction.createdAt).toLocaleString("pt-BR", {
                   day: "2-digit",
                   month: "2-digit",

@@ -21,6 +21,7 @@ type Product = {
 
 
 export default function ReportPage() {
+  // TODO: faltaram os tipos de alguns estados
   const [isModalTransactionOpen, setIsModalTransactionOpen] =
     useState<boolean>(false);
   const [search, setSearch] = useState<string>("");
@@ -30,6 +31,7 @@ export default function ReportPage() {
 
   const fetchReport = async () => {
     try {
+      // TODO: Bota essa url http://localhost:3000/ em um .env
       const response = await fetch("http://localhost:3000/report");
       const data = await response.json();
       setProducts(data);
@@ -45,6 +47,7 @@ export default function ReportPage() {
 
   //Fitro de produtos
   const filteredProducts = products.filter((product) => {
+    // TODO: essas duas constantes são iguais, podeeria ser uma função para normalizar o nome do produto
     const s = search
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
@@ -88,6 +91,7 @@ export default function ReportPage() {
         totalPages={totalPages}
         onPageChange={(page) => setCurrentPage(page)}
       />
+      {/* FIX: ModalTransaction não está sendo usado corretamente */}
       <ModalTransaction
         isOpen={isModalTransactionOpen}
         onClose={() => setIsModalTransactionOpen(false)}

@@ -7,7 +7,11 @@ export default function PrimaryButton({
   onClick,
   children,
 }: PrimaryButtonProps) {
+  // TODO: Adicionar suporte para disabled state
+  // TODO: Adicionar variantes de estilo
+  // TODO: Adicionar type prop para controlar tipo do botão
   return (
+    // FIX: div wrapper desnecessário
     <div>
       <button
         onClick={onClick}

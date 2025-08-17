@@ -31,6 +31,7 @@ type Transaction = {
 };
 
 export default function TransactionsPage() {
+  // TODO: faltaram os tipos de alguns estados
   const [isModalTransactionOpen, setIsModalTransactionOpen] =
     useState<boolean>(false);
   const [search, setSearch] = useState<string>("");
@@ -40,6 +41,7 @@ export default function TransactionsPage() {
 
   const fetchTransaction = async () => {
     try {
+      // TODO: Bota essa url http://localhost:3000/ em um .env
       const response = await fetch("http://localhost:3000/transactions");
       const data = await response.json();
       setTransaction(data);
@@ -54,6 +56,8 @@ export default function TransactionsPage() {
   }, []);
 
   const filteredTransactions = transactions.filter((transaction) => {
+    // TODO: essas duas constantes são iguais, podeeria ser uma função para normalizar o nome do produto (mesma coisa do productsPage e algumas outras).
+    // TODO: Cria uma função para em um arquivo utils e usa aqui para não ficar repetindo código (mesma coisa do productsPage e algumas outras).
     const s = search
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")

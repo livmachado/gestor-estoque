@@ -19,12 +19,14 @@ const columns = [
   { header: "ID", accessor: "id" },
   { header: "Nome", accessor: "name" },
   { header: "Quantidade", accessor: "quantity" },
+  // FIX: createdAt *
   { header: "Data", accessor: "createAt" },
   { header: "Preço", accessor: "price" },
 ];
 
 export default function ReportTable({ products }: Props) {
   const navigate = useNavigate();
+
   const handleRowClick = (id: number) => {
     navigate(`/produtos/${id}`);
   };

@@ -23,6 +23,7 @@ const columns = [
   { header: "ID", accessor: "id" },
   { header: "Nome", accessor: "name" },
   { header: "Quantidade", accessor: "quantity" },
+  // FIX: createdAt *
   { header: "Data", accessor: "createAt" },
   { header: "Preço", accessor: "price" },
   { header: "", accessor: "action" },
@@ -40,6 +41,9 @@ export default function ProductsTable({ products, setProducts }: Props) {
   const [openDropdownId, setOpenDropdownId] = useState<number | null>(null);
   const navigate = useNavigate();
 
+  // TODO: Adicionar loading state
+
+
   const toggleDropdown = (id: number) => {
     setOpenDropdownId((prev) => (prev === id ? null : id));
   };
@@ -55,6 +59,7 @@ export default function ProductsTable({ products, setProducts }: Props) {
     if (!confirmDelete) return;
 
     try {
+      // TODO: Bota essa url http://localhost:3000/ em um .env
       const res = await fetch(`http://localhost:3000/products/${id}`, {
         method: "DELETE",
       });
@@ -101,6 +106,7 @@ export default function ProductsTable({ products, setProducts }: Props) {
               {unitLabels[product.unitType] || product.unitType}
             </td>
             <td className="p-3 text-center text-sm text-gray-500 font-normal">
+              {/* TODO: Abstrai essa formatação em uma pasta utils "date.ts" da vida e usa aqui para não ficar repetindo código */ }
               {new Date(product.createdAt).toLocaleString("pt-BR", {
                 day: "2-digit",
                 month: "2-digit",
@@ -110,11 +116,13 @@ export default function ProductsTable({ products, setProducts }: Props) {
               })}
             </td>
             <td className="p-3 text-start text-sm text-gray-500 font-normal">
+              {/* TODO: Abstrai essa formatação em uma pasta utils "currency.ts" da vida e usa aqui para não ficar repetindo código */ }
               {product.price.toLocaleString("pt-BR", {
                 style: "currency",
                 currency: "BRL",
               })}
             </td>
+            {/* FIX: button deveria estar dentro de td ??? */}
             <button
               className="flex cursor-pointer p-3 items-center text-center hover:bg-gray-100 rounded"
               onClick={(e) => {

@@ -35,6 +35,8 @@ type Transaction = {
 };
 
 export default function DetailPage() {
+  // TODO: faltaram os tipos de alguns estados
+  // FIX: mantem os hooks em primeiro, estados e depois constantes, handlers e useEffect (convenção)
   const { id } = useParams();
   const [openDropdownId, setOpenDropdownId] = useState<boolean>(false);
   const [isModalTransactionOpen, setIsModalTransactionOpen] =
@@ -48,6 +50,7 @@ export default function DetailPage() {
 
   const fetchProduct = async () => {
     try {
+      // TODO: Bota essa url http://localhost:3000/ em um .env
       const res = await fetch(`http://localhost:3000/products/${id}`);
       const data = await res.json();
       setProduct(data);
@@ -64,6 +67,7 @@ export default function DetailPage() {
 
   const fetchTransactionsProduct = async () => {
     try {
+      // TODO: Bota essa url http://localhost:3000/ em um .env
       const res = await fetch(`http://localhost:3000/transactions/${id}`);
       const data = await res.json();
       setTransactions(data);
@@ -159,6 +163,7 @@ export default function DetailPage() {
                   DATA DE CRIAÇÃO
                 </p>
                 <p className="text-gray-800">
+                  {/* TODO: Abstrai essa formatação em uma pasta utils "date.ts" da vida e usa aqui para não ficar repetindo código (mesma coisa do productsTable)*/ }
                   {new Date(product.createdAt).toLocaleString("pt-BR", {
                     day: "2-digit",
                     month: "2-digit",
@@ -181,6 +186,7 @@ export default function DetailPage() {
                   PREÇO
                 </p>
                 <p className="text-gray-800">
+                  {/* TODO: Abstrai essa formatação em uma pasta utils "currency.ts" da vida e usa aqui para não ficar repetindo código (mesma coisa do productsTable)*/ }
                   {product.price.toLocaleString("pt-BR", {
                     style: "currency",
                     currency: "BRL",

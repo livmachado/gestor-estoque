@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-//icons
 import { IoMdSearch } from "react-icons/io";
 
 
@@ -10,7 +9,9 @@ interface SearchInputProps {
 }
 
 export default function SearchInput({ value, onChange }: SearchInputProps) {
+  // FIX: Verifica se o isOpen está funcionando corretamente
   const [isOpen, setIsOpen] = useState(false);
+  
   return (
     <div className="flex items-center justify-end w-full my-4 gap-2">
       <input

@@ -1,4 +1,3 @@
-//Icon
 import { PiGreaterThanLight } from "react-icons/pi";
 import { CiHome } from "react-icons/ci";
 
@@ -12,11 +11,13 @@ type BreadCrumbProps = {
 };
 
 export default function Breadcrumb({ items }: BreadCrumbProps) {
+  // TODO: Adicionar suporte para React Router (Link ao invés de a)
   return (
     <nav className="flex items-center justify-start gap-2.5">
       <CiHome size={20} className=" text-gray-500" />
       <PiGreaterThanLight size={16} className="text-gray-500" />
       {items.map((item) => (
+        // FIX: Falta key prop no elemento div dentro do map
         <div className="flex items-center gap-2.5">
           {item.href ? (
             <a
