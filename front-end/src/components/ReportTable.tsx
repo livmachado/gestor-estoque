@@ -70,6 +70,7 @@ export default function ReportTable({ products }: Props) {
               </div>
             </td>
             <td className="p-3 text-center text-sm text-gray-500 font-normal">
+              {/* TODO: Abstrai essa formatação em uma pasta utils "date.ts" da vida e usa aqui para não ficar repetindo código (mesma coisa do productsTable)*/ }
               {new Date(product.createdAt).toLocaleString("pt-BR", {
                 day: "2-digit",
                 month: "2-digit",
@@ -79,6 +80,7 @@ export default function ReportTable({ products }: Props) {
               })}
             </td>
             <td className="p-3 text-center text-sm text-gray-500 font-normal">
+              {/* TODO: Abstrai essa formatação em uma pasta utils "currency.ts" da vida e usa aqui para não ficar repetindo código (mesma coisa do productsTable)*/ }
               {product.price.toLocaleString("pt-BR", {
                 style: "currency",
                 currency: "BRL",
